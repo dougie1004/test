@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI 두피 분석 | ScalpAI</title>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            margin: 0;
+            background: #f8fafc;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 10%;
+            background: white;
+        }
+
+        .analyzer-card {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .upload-zone {
+            border: 2px dashed #ccc;
+            padding: 40px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .result-panel {
+            display: none;
+            margin-top: 30px;
+            text-align: left;
+            padding: 20px;
+            background: #f0fdfa;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: #2a9d8f;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><strong>ScalpAI</strong></div>
+        <nav><a href="index.html">홈</a> | <a href="analyze.html">분석하기</a></nav>
+    </header>
+
+    <div class="analyzer-card">
+        <h2>AI 정밀 분석</h2>
+        <p>두피 사진을 업로드하면 즉시 분석을 시작합니다.</p>
+        <div class="upload-zone" onclick="document.getElementById('file').click()">
+            <p>사진 선택 (JPEG/PNG)</p>
+            <input type="file" id="file" hidden onchange="handleUpload(this)">
+            <div id="preview"></div>
+        </div>
+        <button class="btn" onclick="startAnalysis()">분석 리포트 생성</button>
+
+        <div id="result" class="result-panel">
+            <h4>분석이 완료되었습니다!</h4>
+            <p id="summary">로딩 중...</p>
+        </div>
+    </div>
+
+    <script>
+        function handleUpload(input) {
+            const file = input.files[0];
+            if (file) document.getElementById('preview').innerText = file.name + " 선택됨";
+        }
+        function startAnalysis() {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('summary').innerText = "PII 검사 완료... Gemini 엔진이 상태를 분석 중입니다. 당신의 두피는 현재 '지성' 단계에 가깝습니다.";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ScalpAI - AI 두피 정밀 진단</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 핵심 스타일만 포함 */
+        :root {
+            --primary: #2a9d8f;
+            --dark: #264653;
+            --light: #f4f9f9;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            margin: 0;
+            background: var(--light);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 10%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><strong>ScalpAI</strong></div>
+        <nav class="nav-links">
+            <a href="index.html">홈</a>
+            <a href="about.html">회사소개</a>
+            <a href="analyze.html">두피분석</a>
+            <a href="beta.html" style="color: var(--primary);">베타테스트</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>당신의 두피 상태, <br>이제 AI가 실시간으로 진단합니다.</h1>
+        <p>Rust 기반의 보안 엔진과 Gemini AI가 결합된 정밀 분석 시스템</p>
+        <a href="analyze.html" class="btn">지금 바로 분석하기</a>
+    </section>
+</body>
+
+</html>
